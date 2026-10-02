@@ -22,7 +22,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="de">
+    <html lang="de" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
