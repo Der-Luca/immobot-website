@@ -51,3 +51,39 @@ jobs:
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
             luca@152.53.140.47
+
+      - name: Notify Telegram about successful deployment
+        if: success()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          COMMIT_MESSAGE="$(git log -1 --pretty=%s)"
+          COMMIT_AUTHOR="$(git log -1 --pretty=%an)"
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          printf -v MESSAGE '✅ Neue Version auf main veröffentlicht\n\nCommit: %s\nAutor: %s\nVersion: %s' \
+            "$COMMIT_MESSAGE" "$COMMIT_AUTHOR" "$SHORT_SHA"
+
+          curl --fail --silent --show-error \
+            --request POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}" \
+            --data-urlencode 'reply_markup={"inline_keyboard":[[{"text":"🌐 Webseite öffnen","url":"https://immobot.pro"}]]}'
+
+      - name: Notify Telegram about failed deployment
+        if: failure()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          printf -v MESSAGE '❌ Veröffentlichung auf main fehlgeschlagen\n\nCommit: %s\nAusgelöst von: %s' \
+            "${GITHUB_SHA::7}" "$GITHUB_ACTOR"
+
+          curl --fail --silent --show-error \
+            --request POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}"
