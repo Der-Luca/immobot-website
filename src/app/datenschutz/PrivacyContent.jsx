@@ -9,7 +9,7 @@ Christoph Denlöffel
 Krankenhausstr. 4a
 87634 Obergünzburg
 Tel.: 0156/78315679
-Mail: ca@immobot.pro`,
+Mail: cd@immobot.pro`,
   },
   {
     title: "2. Begriffsbestimmungen",
@@ -115,7 +115,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. f) DSGVO. Zielt der Kontakt auf den 
 Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind. Dies ist der Fall, wenn die jeweilige Konversation beendet ist. Zusätzlich erhobene personenbezogene Daten werden spätestens nach sieben Tagen gelöscht. Bei vertragsbezogenem Kontakt werden Daten nach Ablauf gesetzlicher Speicherfristen gelöscht.`,
   },
   {
-    title: "7. Registrierung",
+    title: "7. Registrierung (Neuangebote)",
     body: `Wir bieten Ihnen die Möglichkeit, sich unter Angabe personenbezogener Daten zu registrieren. Die Daten werden in eine Eingabemaske eingegeben, an uns übermittelt und gespeichert.
 
 Folgende Daten werden im Rahmen der Registrierung erhoben:
@@ -130,6 +130,8 @@ Folgende Daten werden im Rahmen der Registrierung erhoben:
 Alle Angaben können Sie im geschützten Kundenbereich verwalten und ändern.
 
 Für die Registrierung verwenden wir das Double-Opt-in-Verfahren. Nach Anmeldung senden wir eine E-Mail an die angegebene E-Mail-Adresse, in welcher um Bestätigung gebeten wird. Wird die Anmeldung nicht innerhalb von 24 Stunden bestätigt, werden die Informationen gesperrt und nach einem Monat gelöscht. Zudem speichern wir eingesetzte IP-Adressen und Zeitpunkte der Anmeldung und Bestätigung.
+
+Sie können Sich auch dadurch registrieren, dass Sie uns eine Email schreiben.
 
 Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. b) DSGVO.
 
